@@ -1,0 +1,199 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+  }
+  
+  body {
+    scroll-behavior: smooth;
+  }
+  
+  /* ===================== */
+  /* NAVBAR */
+  /* ===================== */
+  
+  .navbar {
+    position: sticky;
+    top: 0;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: white;
+  
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+    z-index: 1000;
+    transition: 0.3s ease;
+  }
+  
+  
+  /* ===================== */
+/* LOGO */
+/* ===================== */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+  }
+  
+  
+  .logo-icon {
+    font-size: 1.6rem;
+    background: white;
+    color: #2563eb; /* Modern blue */
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+  }
+  
+  
+  
+  .logo-text {
+    letter-spacing: 1px;
+  }
+  
+  
+  /* ===================== */
+  /* NAV LINKS */
+  /* ===================== */
+  
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  
+  .nav-link {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s ease;
+  }
+  
+  /* Animated underline */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: white;
+    transition: 0.3s ease;
+  }
+  
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+  
+  /* CTA BUTTON */
+  .cta-btn {
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: none;
+    background: white;
+    color: #ee0979;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+  
+  .cta-btn:hover {
+    background: #ffe6f1;
+    transform: translateY(-2px);
+  }
+  
+  
+  /* ===================== */
+  /* HAMBURGER */
+  /* ===================== */
+  
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+  }
+  
+  .hamburger span {
+    width: 26px;
+    height: 3px;
+    background: white;
+    transition: 0.3s ease;
+  }
+  
+  /* Animate to X */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+  
+  /* ===================== */
+  /* SECTIONS */
+  /* ===================== */
+  
+  section {
+    height: 100vh;
+    padding: 60px;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  #home { background: #f8f9fc; }
+  #about { background: #eef1ff; }
+  #services { background: #f3e8ff; }
+  #contact { background: #ffe9f3; }
+  
+  /* ===================== */
+  /* MOBILE */
+  /* ===================== */
+  
+  @media (max-width: 768px) {
+  
+    .nav-links {
+      position: fixed;
+      right: -100%;
+      top: 0;
+      height: 100vh;
+      width: 260px;
+      background: linear-gradient(180deg, #ff6a00, #ee0979);
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 80px 25px;
+      gap: 25px;
+      transition: 0.3s ease;
+    }
+  
+    .nav-links.active {
+      right: 0;
+    }
+  
+    .hamburger {
+      display: flex;
+    }
+  
+    .cta-btn {
+      width: 100%;
+    }
+  }
+  
